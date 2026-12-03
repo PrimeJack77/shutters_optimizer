@@ -33,7 +33,7 @@
           "weather_entity": "Intégration météo",
           "indoor_temperature": "Température intérieure moyenne (°C)",
           "shutter_area": "Surface de volet (m²)",
-          "shutter_resistance": "Résistance thermique des volets (W/m²/°C)"
+          "shutter_resistance": "Résistance thermique des volets (m².°C/W)"
         },
         "data_description": {
           "forecast_solar_entry": "Entrée Forecast.Solar configurée avec une inclinaison de 90° et une puissance crête de surface × facteur solaire × 1000.",

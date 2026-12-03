@@ -14,7 +14,7 @@ CONF_SHUTTER_RESISTANCE = "shutter_resistance"
 
 DEFAULT_INDOOR_TEMPERATURE = 19.0  # °C
 DEFAULT_SHUTTER_AREA = 1.0  # m²
-DEFAULT_SHUTTER_RESISTANCE = 0.3  # W/m²/°C
+DEFAULT_SHUTTER_RESISTANCE = 0.3  # m².°C/W
 
 # Number of local days covered by the forecast attributes (today + tomorrow).
 # The open/closed decision only uses today.

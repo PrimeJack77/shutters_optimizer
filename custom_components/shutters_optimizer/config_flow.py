@@ -84,7 +84,7 @@ def _build_schema(hass: HomeAssistant) -> vol.Schema:
                     min=0,
                     max=5,
                     step=0.05,
-                    unit_of_measurement="W/m²/°C",
+                    unit_of_measurement="m².°C/W",
                     mode=NumberSelectorMode.BOX,
                 )
             ),

@@ -33,7 +33,7 @@
           "weather_entity": "Weather integration",
           "indoor_temperature": "Average indoor temperature (°C)",
           "shutter_area": "Shutter area (m²)",
-          "shutter_resistance": "Shutter thermal resistance (W/m²/°C)"
+          "shutter_resistance": "Shutter thermal resistance (m².°C/W)"
         },
         "data_description": {
           "forecast_solar_entry": "Forecast.Solar entry configured with a 90° declination and a peak power of area × solar factor × 1000.",

@@ -111,7 +111,7 @@ class ShuttersCoordinator(DataUpdateCoordinator[ShuttersData]):
             start = day_start + timedelta(hours=i)
             outdoor_temp = _temperature_at(outdoor, start)
             # Heat saved by closing the shutters over one hour (W * 1 h -> kWh).
-            losses_kwh = area * resistance * max(0.0, indoor - outdoor_temp) / 1000
+            losses_kwh = (area * max(0.0, indoor - outdoor_temp)) / resistance / 1000
             steps.append(
                 HourlyStep(
                     start=start,
