@@ -1,0 +1,125 @@
+"""Config flow and options flow for Shutters Optimizer."""
+from __future__ import annotations
+
+from typing import Any
+
+import voluptuous as vol
+
+from homeassistant.config_entries import (
+    ConfigEntry,
+    ConfigFlow,
+    ConfigFlowResult,
+    OptionsFlow,
+)
+from homeassistant.core import callback
+from homeassistant.helpers.selector import (
+    ConfigEntrySelector,
+    ConfigEntrySelectorConfig,
+    EntitySelector,
+    EntitySelectorConfig,
+    NumberSelector,
+    NumberSelectorConfig,
+    NumberSelectorMode,
+)
+
+from .const import (
+    CONF_FORECAST_SOLAR_ENTRY,
+    CONF_INDOOR_TEMPERATURE,
+    CONF_SHUTTER_AREA,
+    CONF_SHUTTER_RESISTANCE,
+    CONF_WEATHER_ENTITY,
+    DEFAULT_INDOOR_TEMPERATURE,
+    DEFAULT_SHUTTER_AREA,
+    DEFAULT_SHUTTER_RESISTANCE,
+    DOMAIN,
+    FORECAST_SOLAR_DOMAIN,
+    WEATHER_DOMAIN,
+)
+
+
+def _build_schema() -> vol.Schema:
+    """Schema shared by the initial config flow and the options flow."""
+    return vol.Schema(
+        {
+            vol.Required(CONF_FORECAST_SOLAR_ENTRY): ConfigEntrySelector(
+                ConfigEntrySelectorConfig(integration=FORECAST_SOLAR_DOMAIN)
+            ),
+            vol.Required(CONF_WEATHER_ENTITY): EntitySelector(
+                EntitySelectorConfig(domain=WEATHER_DOMAIN)
+            ),
+            vol.Required(
+                CONF_INDOOR_TEMPERATURE, default=DEFAULT_INDOOR_TEMPERATURE
+            ): NumberSelector(
+                NumberSelectorConfig(
+                    min=5,
+                    max=30,
+                    step=0.5,
+                    unit_of_measurement="°C",
+                    mode=NumberSelectorMode.BOX,
+                )
+            ),
+            vol.Required(
+                CONF_SHUTTER_AREA, default=DEFAULT_SHUTTER_AREA
+            ): NumberSelector(
+                NumberSelectorConfig(
+                    min=0.1,
+                    max=100,
+                    step=0.1,
+                    unit_of_measurement="m²",
+                    mode=NumberSelectorMode.BOX,
+                )
+            ),
+            vol.Required(
+                CONF_SHUTTER_RESISTANCE, default=DEFAULT_SHUTTER_RESISTANCE
+            ): NumberSelector(
+                NumberSelectorConfig(
+                    min=0,
+                    max=5,
+                    step=0.05,
+                    unit_of_measurement="W/m²/°C",
+                    mode=NumberSelectorMode.BOX,
+                )
+            ),
+        }
+    )
+
+
+class ShuttersOptimizerConfigFlow(ConfigFlow, domain=DOMAIN):
+    """Handle the initial configuration."""
+
+    VERSION = 1
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry: ConfigEntry) -> OptionsFlow:
+        """Return the options flow handler."""
+        return ShuttersOptimizerOptionsFlow()
+
+    async def async_step_user(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Handle the user step."""
+        if not self.hass.config_entries.async_entries(FORECAST_SOLAR_DOMAIN):
+            return self.async_abort(reason="forecast_solar_not_configured")
+
+        if user_input is not None:
+            return self.async_create_entry(title="Shutters optimizer", data=user_input)
+
+        return self.async_show_form(step_id="user", data_schema=_build_schema())
+
+
+class ShuttersOptimizerOptionsFlow(OptionsFlow):
+    """Handle option changes after setup."""
+
+    async def async_step_init(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Manage the options."""
+        if user_input is not None:
+            return self.async_create_entry(title="", data=user_input)
+
+        current = {**self.config_entry.data, **self.config_entry.options}
+        return self.async_show_form(
+            step_id="init",
+            data_schema=self.add_suggested_values_to_schema(_build_schema(), current),
+        )

@@ -1,0 +1,57 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Optimiseur de volets",
+        "description": "Choisissez les sources de prévision et décrivez vos volets.",
+        "data": {
+          "forecast_solar_entry": "Intégration Forecast.Solar",
+          "weather_entity": "Intégration météo",
+          "indoor_temperature": "Température intérieure moyenne (°C)",
+          "shutter_area": "Surface de volet (m²)",
+          "shutter_resistance": "Résistance thermique des volets (W/m²/°C)"
+        },
+        "data_description": {
+          "forecast_solar_entry": "Entrée Forecast.Solar configurée avec une inclinaison de 90° et une puissance crête de surface × facteur solaire × 1000.",
+          "weather_entity": "Entité météo fournissant la prévision de température extérieure.",
+          "indoor_temperature": "Température intérieure moyenne utilisée pour calculer les pertes thermiques.",
+          "shutter_area": "Surface totale des fenêtres équipées de volets.",
+          "shutter_resistance": "Réduction des pertes thermiques apportée par les volets fermés, par m² et par °C d'écart intérieur/extérieur."
+        }
+      }
+    },
+    "abort": {
+      "forecast_solar_not_configured": "Configurez d'abord l'intégration Forecast.Solar."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options de l'optimiseur de volets",
+        "data": {
+          "forecast_solar_entry": "Intégration Forecast.Solar",
+          "weather_entity": "Intégration météo",
+          "indoor_temperature": "Température intérieure moyenne (°C)",
+          "shutter_area": "Surface de volet (m²)",
+          "shutter_resistance": "Résistance thermique des volets (W/m²/°C)"
+        },
+        "data_description": {
+          "forecast_solar_entry": "Entrée Forecast.Solar configurée avec une inclinaison de 90° et une puissance crête de surface × facteur solaire × 1000.",
+          "weather_entity": "Entité météo fournissant la prévision de température extérieure.",
+          "indoor_temperature": "Température intérieure moyenne utilisée pour calculer les pertes thermiques.",
+          "shutter_area": "Surface totale des fenêtres équipées de volets.",
+          "shutter_resistance": "Réduction des pertes thermiques apportée par les volets fermés, par m² et par °C d'écart intérieur/extérieur."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "thermal_losses": { "name": "Pertes thermiques (volets ouverts)" },
+      "solar_gains": { "name": "Apports solaires thermiques" }
+    },
+    "binary_sensor": {
+      "shutters_open": { "name": "Volets à ouvrir" }
+    }
+  }
+}

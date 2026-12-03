@@ -1,0 +1,57 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Shutters optimizer",
+        "description": "Choose the forecast sources and describe your shutters.",
+        "data": {
+          "forecast_solar_entry": "Forecast.Solar integration",
+          "weather_entity": "Weather integration",
+          "indoor_temperature": "Average indoor temperature (°C)",
+          "shutter_area": "Shutter area (m²)",
+          "shutter_resistance": "Shutter thermal resistance (W/m²/°C)"
+        },
+        "data_description": {
+          "forecast_solar_entry": "Forecast.Solar entry configured with a 90° declination and a peak power of area × solar factor × 1000.",
+          "weather_entity": "Weather entity providing the outdoor temperature forecast.",
+          "indoor_temperature": "Average indoor temperature used to compute heat losses.",
+          "shutter_area": "Total area of the windows covered by the shutters.",
+          "shutter_resistance": "Heat loss reduction brought by closed shutters, per m² and per °C of indoor/outdoor difference."
+        }
+      }
+    },
+    "abort": {
+      "forecast_solar_not_configured": "Set up the Forecast.Solar integration first."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Shutters optimizer options",
+        "data": {
+          "forecast_solar_entry": "Forecast.Solar integration",
+          "weather_entity": "Weather integration",
+          "indoor_temperature": "Average indoor temperature (°C)",
+          "shutter_area": "Shutter area (m²)",
+          "shutter_resistance": "Shutter thermal resistance (W/m²/°C)"
+        },
+        "data_description": {
+          "forecast_solar_entry": "Forecast.Solar entry configured with a 90° declination and a peak power of area × solar factor × 1000.",
+          "weather_entity": "Weather entity providing the outdoor temperature forecast.",
+          "indoor_temperature": "Average indoor temperature used to compute heat losses.",
+          "shutter_area": "Total area of the windows covered by the shutters.",
+          "shutter_resistance": "Heat loss reduction brought by closed shutters, per m² and per °C of indoor/outdoor difference."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "thermal_losses": { "name": "Thermal losses (shutters open)" },
+      "solar_gains": { "name": "Solar thermal gains" }
+    },
+    "binary_sensor": {
+      "shutters_open": { "name": "Shutters should be open" }
+    }
+  }
+}
