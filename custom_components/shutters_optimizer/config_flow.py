@@ -25,21 +25,22 @@ from homeassistant.helpers.selector import (
 )
 
 from .const import (
+    CONF_DAY_END_HOUR,
+    CONF_DAY_START_HOUR,
     CONF_FORECAST_SOLAR_ENTRY,
     CONF_INDOOR_TEMPERATURE,
     CONF_SHUTTER_AREA,
     CONF_SHUTTER_RESISTANCE,
     CONF_WEATHER_ENTITY,
+    DEFAULT_DAY_END_HOUR,
+    DEFAULT_DAY_START_HOUR,
     DEFAULT_INDOOR_TEMPERATURE,
     DEFAULT_SHUTTER_AREA,
     DEFAULT_SHUTTER_RESISTANCE,
     DOMAIN,
     FORECAST_SOLAR_DOMAIN,
+    MIN_SHUTTER_RESISTANCE,
     WEATHER_DOMAIN,
-    CONF_DAY_START_HOUR,
-    CONF_DAY_END_HOUR,
-    DEFAULT_DAY_START_HOUR,
-    DEFAULT_DAY_END_HOUR
 )
 
 
@@ -85,10 +86,10 @@ def _build_schema(hass: HomeAssistant) -> vol.Schema:
                 CONF_SHUTTER_RESISTANCE, default=DEFAULT_SHUTTER_RESISTANCE
             ): NumberSelector(
                 NumberSelectorConfig(
-                    min=0,
+                    min=MIN_SHUTTER_RESISTANCE,
                     max=5,
                     step=0.05,
-                    unit_of_measurement="m².°C/W",
+                    unit_of_measurement="m²·K/W",
                     mode=NumberSelectorMode.BOX,
                 )
             ),
@@ -113,15 +114,17 @@ def _build_schema(hass: HomeAssistant) -> vol.Schema:
                     unit_of_measurement="h",
                     mode=NumberSelectorMode.BOX,
                 )
-            )
+            ),
         }
     )
+
 
 def _validate(user_input: dict[str, Any]) -> dict[str, str]:
     """Return form errors for an inconsistent decision window."""
     if int(user_input[CONF_DAY_END_HOUR]) <= int(user_input[CONF_DAY_START_HOUR]):
         return {"base": "invalid_day_window"}
     return {}
+
 
 class ShuttersOptimizerConfigFlow(ConfigFlow, domain=DOMAIN):
     """Handle the initial configuration."""

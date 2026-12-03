@@ -28,12 +28,12 @@ class ShuttersOpenBinarySensor(ShuttersEntity, BinarySensorEntity):
 
     @property
     def is_on(self) -> bool:
-        """True if today's solar gains exceed the heat saved by closing."""
+        """True if solar gains exceed the heat saved by closing, over the window."""
         return self.coordinator.data.open_recommended
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        """Expose the daily totals used for the decision."""
+        """Expose the totals (over the decision window) used for the decision."""
         data = self.coordinator.data
         return {
             ATTR_TODAY_LOSSES_KWH: data.today_losses_kwh,
