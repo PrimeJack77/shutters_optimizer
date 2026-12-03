@@ -9,16 +9,25 @@
           "weather_entity": "Intégration météo",
           "indoor_temperature": "Température intérieure moyenne (°C)",
           "shutter_area": "Surface de volet (m²)",
-          "shutter_resistance": "Résistance thermique des volets (W/m²/°C)"
+          "shutter_resistance": "Résistance thermique des volets (m²·K/W)",
+          "window_u_value": "Coefficient Uw des fenêtres (W/m²/K)",
+          "day_start_hour": "Début de la plage de décision (heure)",
+          "day_end_hour": "Fin de la plage de décision (heure)"
         },
         "data_description": {
           "forecast_solar_entry": "Entrée Forecast.Solar configurée avec une inclinaison de 90° et une puissance crête de surface × facteur solaire × 1000.",
           "weather_entity": "Entité météo fournissant la prévision de température extérieure.",
           "indoor_temperature": "Température intérieure moyenne utilisée pour calculer les pertes thermiques.",
           "shutter_area": "Surface totale des fenêtres équipées de volets.",
-          "shutter_resistance": "Réduction des pertes thermiques apportée par les volets fermés, par m² et par °C d'écart intérieur/extérieur."
+          "shutter_resistance": "Résistance thermique additionnelle apportée par les volets fermés.",
+          "window_u_value": "Coefficient de transmission thermique des fenêtres nues équipées de volets.",
+          "day_start_hour": "Les pertes et apports solaires ne sont comparés qu'à partir de cette heure (0-23).",
+          "day_end_hour": "...jusqu'à cette heure, exclue (1-24)."
         }
       }
+    },
+    "error": {
+      "invalid_day_window": "L'heure de fin doit être postérieure à l'heure de début."
     },
     "abort": {
       "forecast_solar_not_configured": "Configurez d'abord l'intégration Forecast.Solar."
@@ -33,16 +42,25 @@
           "weather_entity": "Intégration météo",
           "indoor_temperature": "Température intérieure moyenne (°C)",
           "shutter_area": "Surface de volet (m²)",
-          "shutter_resistance": "Résistance thermique des volets (m².°C/W)"
+          "shutter_resistance": "Résistance thermique des volets (m²·K/W)",
+          "window_u_value": "Coefficient Uw des fenêtres (W/m²/K)",
+          "day_start_hour": "Début de la plage de décision (heure)",
+          "day_end_hour": "Fin de la plage de décision (heure)"
         },
         "data_description": {
           "forecast_solar_entry": "Entrée Forecast.Solar configurée avec une inclinaison de 90° et une puissance crête de surface × facteur solaire × 1000.",
           "weather_entity": "Entité météo fournissant la prévision de température extérieure.",
           "indoor_temperature": "Température intérieure moyenne utilisée pour calculer les pertes thermiques.",
           "shutter_area": "Surface totale des fenêtres équipées de volets.",
-          "shutter_resistance": "Réduction des pertes thermiques apportée par les volets fermés, par m² et par °C d'écart intérieur/extérieur."
+          "shutter_resistance": "Résistance thermique additionnelle apportée par les volets fermés.",
+          "window_u_value": "Coefficient de transmission thermique des fenêtres nues équipées de volets.",
+          "day_start_hour": "Les pertes et apports solaires ne sont comparés qu'à partir de cette heure (0-23).",
+          "day_end_hour": "...jusqu'à cette heure, exclue (1-24)."
         }
       }
+    },
+    "error": {
+      "invalid_day_window": "L'heure de fin doit être postérieure à l'heure de début."
     }
   },
   "entity": {

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
@@ -30,6 +30,10 @@ from .const import (
     FORECAST_SOLAR_DOMAIN,
     WEATHER_DOMAIN,
     WEATHER_FORECAST_TYPES,
+    CONF_DAY_START_HOUR,
+    CONF_DAY_END_HOUR,
+    DEFAULT_DAY_START_HOUR,
+    DEFAULT_DAY_END_HOUR
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -93,8 +97,11 @@ class ShuttersCoordinator(DataUpdateCoordinator[ShuttersData]):
         # Work in UTC for arithmetic so DST changes do not break hour counting.
         today = dt_util.now().date()
         day_start = dt_util.as_utc(dt_util.start_of_local_day(today))
-        today_end = dt_util.as_utc(
-            dt_util.start_of_local_day(today + timedelta(days=1))
+        window_start = _local_hour_utc(
+            today, int(conf.get(CONF_DAY_START_HOUR, DEFAULT_DAY_START_HOUR))
+        )
+        window_end = _local_hour_utc(
+            today, int(conf.get(CONF_DAY_END_HOUR, DEFAULT_DAY_END_HOUR))
         )
         horizon_end = dt_util.as_utc(
             dt_util.start_of_local_day(today + timedelta(days=FORECAST_DAYS))
@@ -121,11 +128,11 @@ class ShuttersCoordinator(DataUpdateCoordinator[ShuttersData]):
                 )
             )
 
-        today_steps = [s for s in steps if s.start < today_end]
+        window_steps = [s for s in steps if window_start <= s.start < window_end]
         return ShuttersData(
             steps=steps,
-            today_losses_kwh=round(sum(s.losses_kwh for s in today_steps), 3),
-            today_gains_kwh=round(sum(s.gains_kwh for s in today_steps), 3),
+            today_losses_kwh=round(sum(s.losses_kwh for s in window_steps), 3),
+            today_gains_kwh=round(sum(s.gains_kwh for s in window_steps), 3),
         )
 
     async def _async_get_solar_wh(
@@ -215,6 +222,15 @@ def _temperature_at(points: list[tuple[datetime, float]], when: datetime) -> flo
         else:
             break
     return value
+
+def _local_hour_utc(day: date, hour: int) -> datetime:
+    """Return `hour`:00 local time of `day` as a UTC datetime.
+
+    `hour` may be 24, meaning midnight at the end of the day. Building the
+    datetime from local wall-clock time keeps DST changes correct.
+    """
+    base = dt_util.start_of_local_day(day + timedelta(days=hour // 24))
+    return dt_util.as_utc(base.replace(hour=hour % 24))
 
 
 class ShuttersEntity(CoordinatorEntity[ShuttersCoordinator]):

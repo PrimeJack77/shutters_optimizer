@@ -35,7 +35,11 @@ from .const import (
     DEFAULT_SHUTTER_RESISTANCE,
     DOMAIN,
     FORECAST_SOLAR_DOMAIN,
-    WEATHER_DOMAIN,
+    WEATHER_DOMAIN,,
+    CONF_DAY_START_HOUR,
+    CONF_DAY_END_HOUR,
+    DEFAULT_DAY_START_HOUR,
+    DEFAULT_DAY_END_HOUR
 )
 
 
@@ -88,9 +92,36 @@ def _build_schema(hass: HomeAssistant) -> vol.Schema:
                     mode=NumberSelectorMode.BOX,
                 )
             ),
+            vol.Required(
+                CONF_DAY_START_HOUR, default=DEFAULT_DAY_START_HOUR
+            ): NumberSelector(
+                NumberSelectorConfig(
+                    min=0,
+                    max=23,
+                    step=1,
+                    unit_of_measurement="h",
+                    mode=NumberSelectorMode.BOX,
+                )
+            ),
+            vol.Required(
+                CONF_DAY_END_HOUR, default=DEFAULT_DAY_END_HOUR
+            ): NumberSelector(
+                NumberSelectorConfig(
+                    min=1,
+                    max=24,
+                    step=1,
+                    unit_of_measurement="h",
+                    mode=NumberSelectorMode.BOX,
+                )
+            )
         }
     )
 
+def _validate(user_input: dict[str, Any]) -> dict[str, str]:
+    """Return form errors for an inconsistent decision window."""
+    if int(user_input[CONF_DAY_END_HOUR]) <= int(user_input[CONF_DAY_START_HOUR]):
+        return {"base": "invalid_day_window"}
+    return {}
 
 class ShuttersOptimizerConfigFlow(ConfigFlow, domain=DOMAIN):
     """Handle the initial configuration."""
@@ -110,11 +141,20 @@ class ShuttersOptimizerConfigFlow(ConfigFlow, domain=DOMAIN):
         if not self.hass.config_entries.async_entries(FORECAST_SOLAR_DOMAIN):
             return self.async_abort(reason="forecast_solar_not_configured")
 
+        errors: dict[str, str] = {}
         if user_input is not None:
-            return self.async_create_entry(title="Shutters optimizer", data=user_input)
+            errors = _validate(user_input)
+            if not errors:
+                return self.async_create_entry(
+                    title="Shutters optimizer", data=user_input
+                )
 
         return self.async_show_form(
-            step_id="user", data_schema=_build_schema(self.hass)
+            step_id="user",
+            data_schema=self.add_suggested_values_to_schema(
+                _build_schema(self.hass), user_input or {}
+            ),
+            errors=errors,
         )
 
 
@@ -125,13 +165,17 @@ class ShuttersOptimizerOptionsFlow(OptionsFlow):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Manage the options."""
+        errors: dict[str, str] = {}
         if user_input is not None:
-            return self.async_create_entry(title="", data=user_input)
+            errors = _validate(user_input)
+            if not errors:
+                return self.async_create_entry(title="", data=user_input)
 
-        current = {**self.config_entry.data, **self.config_entry.options}
+        current = user_input or {**self.config_entry.data, **self.config_entry.options}
         return self.async_show_form(
             step_id="init",
             data_schema=self.add_suggested_values_to_schema(
                 _build_schema(self.hass), current
             ),
+            errors=errors,
         )

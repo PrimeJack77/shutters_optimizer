@@ -9,16 +9,25 @@
           "weather_entity": "Weather integration",
           "indoor_temperature": "Average indoor temperature (°C)",
           "shutter_area": "Shutter area (m²)",
-          "shutter_resistance": "Shutter thermal resistance (W/m²/°C)"
+          "shutter_resistance": "Shutter thermal resistance (m²·K/W)",
+          "window_u_value": "Window U-value (W/m²/K)",
+          "day_start_hour": "Decision window start (hour)",
+          "day_end_hour": "Decision window end (hour)"
         },
         "data_description": {
           "forecast_solar_entry": "Forecast.Solar entry configured with a 90° declination and a peak power of area × solar factor × 1000.",
           "weather_entity": "Weather entity providing the outdoor temperature forecast.",
           "indoor_temperature": "Average indoor temperature used to compute heat losses.",
           "shutter_area": "Total area of the windows covered by the shutters.",
-          "shutter_resistance": "Heat loss reduction brought by closed shutters, per m² and per °C of indoor/outdoor difference."
+          "shutter_resistance": "Additional thermal resistance brought by closed shutters.",
+          "window_u_value": "Heat transfer coefficient of the bare windows covered by the shutters.",
+          "day_start_hour": "Losses and solar gains are only compared from this hour (0-23).",
+          "day_end_hour": "...until this hour, excluded (1-24)."
         }
       }
+    },
+    "error": {
+      "invalid_day_window": "The end hour must be after the start hour."
     },
     "abort": {
       "forecast_solar_not_configured": "Set up the Forecast.Solar integration first."
@@ -33,16 +42,25 @@
           "weather_entity": "Weather integration",
           "indoor_temperature": "Average indoor temperature (°C)",
           "shutter_area": "Shutter area (m²)",
-          "shutter_resistance": "Shutter thermal resistance (m².°C/W)"
+          "shutter_resistance": "Shutter thermal resistance (m²·K/W)",
+          "window_u_value": "Window U-value (W/m²/K)",
+          "day_start_hour": "Decision window start (hour)",
+          "day_end_hour": "Decision window end (hour)"
         },
         "data_description": {
           "forecast_solar_entry": "Forecast.Solar entry configured with a 90° declination and a peak power of area × solar factor × 1000.",
           "weather_entity": "Weather entity providing the outdoor temperature forecast.",
           "indoor_temperature": "Average indoor temperature used to compute heat losses.",
           "shutter_area": "Total area of the windows covered by the shutters.",
-          "shutter_resistance": "Heat loss reduction brought by closed shutters, per m² and per °C of indoor/outdoor difference."
+          "shutter_resistance": "Additional thermal resistance brought by closed shutters.",
+          "window_u_value": "Heat transfer coefficient of the bare windows covered by the shutters.",
+          "day_start_hour": "Losses and solar gains are only compared from this hour (0-23).",
+          "day_end_hour": "...until this hour, excluded (1-24)."
         }
       }
+    },
+    "error": {
+      "invalid_day_window": "The end hour must be after the start hour."
     }
   },
   "entity": {

@@ -26,3 +26,9 @@ WEATHER_FORECAST_TYPES = ("hourly", "twice_daily", "daily")
 ATTR_FORECAST_KWH = "forecast_kwh"
 ATTR_TODAY_LOSSES_KWH = "today_losses_kwh"
 ATTR_TODAY_GAINS_KWH = "today_gains_kwh"
+
+CONF_DAY_START_HOUR = "day_start_hour"
+CONF_DAY_END_HOUR = "day_end_hour"
+
+DEFAULT_DAY_START_HOUR = 8
+DEFAULT_DAY_END_HOUR = 18
