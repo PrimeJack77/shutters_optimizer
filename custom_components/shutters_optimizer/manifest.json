@@ -1,10 +1,10 @@
 {
   "domain": "shutters_optimizer",
   "name": "Shutters Optimizer",
-  "codeowners": ["@your-github-username"],
+  "codeowners": ["PrimeJack77"],
   "config_flow": true,
-  "documentation": "https://github.com/your-github-username/shutters_optimizer",
-  "issue_tracker": "https://github.com/your-github-username/shutters_optimizer/issues",
+  "documentation": "https://github.com/PrimeJack77/shutters_optimizer",
+  "issue_tracker": "https://github.com/PrimeJack77/shutters_optimizer/issues",
   "integration_type": "service",
   "iot_class": "calculated",
   "after_dependencies": ["forecast_solar", "weather"],
