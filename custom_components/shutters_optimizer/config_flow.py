@@ -11,15 +11,17 @@ from homeassistant.config_entries import (
     ConfigFlowResult,
     OptionsFlow,
 )
-from homeassistant.core import callback
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.selector import (
-    ConfigEntrySelector,
-    ConfigEntrySelectorConfig,
     EntitySelector,
     EntitySelectorConfig,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
+    SelectOptionDict,
+    SelectSelector,
+    SelectSelectorConfig,
+    SelectSelectorMode,
 )
 
 from .const import (
@@ -37,12 +39,18 @@ from .const import (
 )
 
 
-def _build_schema() -> vol.Schema:
+def _build_schema(hass: HomeAssistant) -> vol.Schema:
     """Schema shared by the initial config flow and the options flow."""
+    forecast_entries = [
+        SelectOptionDict(value=entry.entry_id, label=entry.title)
+        for entry in hass.config_entries.async_entries(FORECAST_SOLAR_DOMAIN)
+    ]
     return vol.Schema(
         {
-            vol.Required(CONF_FORECAST_SOLAR_ENTRY): ConfigEntrySelector(
-                ConfigEntrySelectorConfig(integration=FORECAST_SOLAR_DOMAIN)
+            vol.Required(CONF_FORECAST_SOLAR_ENTRY): SelectSelector(
+                SelectSelectorConfig(
+                    options=forecast_entries, mode=SelectSelectorMode.DROPDOWN
+                )
             ),
             vol.Required(CONF_WEATHER_ENTITY): EntitySelector(
                 EntitySelectorConfig(domain=WEATHER_DOMAIN)
@@ -105,7 +113,9 @@ class ShuttersOptimizerConfigFlow(ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             return self.async_create_entry(title="Shutters optimizer", data=user_input)
 
-        return self.async_show_form(step_id="user", data_schema=_build_schema())
+        return self.async_show_form(
+            step_id="user", data_schema=_build_schema(self.hass)
+        )
 
 
 class ShuttersOptimizerOptionsFlow(OptionsFlow):
@@ -121,5 +131,7 @@ class ShuttersOptimizerOptionsFlow(OptionsFlow):
         current = {**self.config_entry.data, **self.config_entry.options}
         return self.async_show_form(
             step_id="init",
-            data_schema=self.add_suggested_values_to_schema(_build_schema(), current),
+            data_schema=self.add_suggested_values_to_schema(
+                _build_schema(self.hass), current
+            ),
         )
