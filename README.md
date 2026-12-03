@@ -23,7 +23,9 @@ Every hour (at hh:00:10) the integration:
 2. Calls `weather.get_forecasts` (`hourly`, falling back to `twice_daily` then
    `daily`) to get the outdoor temperature.
 3. Computes, for each hour, the heat saved by closing the shutters:
-   `area × max(0, indoor − outdoor) / resistance / 1000` (kWh).
+   `area × (Uw − 1/(1/Uw + Rs)) × max(0, indoor − outdoor) / 1000` (kWh),
+   where `Uw` is the U-value of the bare window and `Rs` the additional thermal
+   resistance of the closed shutters.
 4. Compares the totals over the configured decision window of the current day
    (default 08:00–18:00 local time, end excluded): shutters should be **open**
    if solar gains > heat saved by closing them.
@@ -38,7 +40,8 @@ All values can be changed later via **Configure** on the integration card.
 | Weather integration | – |
 | Average indoor temperature (°C) | 19 |
 | Shutter area (m²) | 1 |
-| Shutter thermal resistance (m²·K/W) | 0.3 |
+| Shutter thermal resistance Rs (m²·K/W) | 0.3 |
+| Window U-value Uw (W/m²/K) | 1.4 |
 | Decision window start (hour) | 8 |
 | Decision window end (hour) | 18 |
 
@@ -54,4 +57,5 @@ All values can be changed later via **Configure** on the integration card.
 
 - Outdoor temperatures are assumed to be in °C.
 - The weather forecast is held constant between points and beyond its horizon.
-- The shutter resistance is bounded below by 0.05 m²·K/W to avoid dividing by zero.
+- Closed shutters add their resistance in series to the window: the heat saved is the
+  difference between the bare-window and the shuttered-window losses.

@@ -24,15 +24,17 @@ from .const import (
     CONF_SHUTTER_AREA,
     CONF_SHUTTER_RESISTANCE,
     CONF_WEATHER_ENTITY,
+    CONF_WINDOW_U_VALUE,
     DEFAULT_DAY_END_HOUR,
     DEFAULT_DAY_START_HOUR,
     DEFAULT_INDOOR_TEMPERATURE,
     DEFAULT_SHUTTER_AREA,
     DEFAULT_SHUTTER_RESISTANCE,
+    DEFAULT_WINDOW_U_VALUE,
     DOMAIN,
     FORECAST_DAYS,
     FORECAST_SOLAR_DOMAIN,
-    MIN_SHUTTER_RESISTANCE,
+    MIN_WINDOW_U_VALUE,
     WEATHER_DOMAIN,
     WEATHER_FORECAST_TYPES,
 )
@@ -91,11 +93,16 @@ class ShuttersCoordinator(DataUpdateCoordinator[ShuttersData]):
         conf = {**self.config_entry.data, **self.config_entry.options}
         indoor = float(conf.get(CONF_INDOOR_TEMPERATURE, DEFAULT_INDOOR_TEMPERATURE))
         area = float(conf.get(CONF_SHUTTER_AREA, DEFAULT_SHUTTER_AREA))
-        # Guard against a division by zero.
-        resistance = max(
-            float(conf.get(CONF_SHUTTER_RESISTANCE, DEFAULT_SHUTTER_RESISTANCE)),
-            MIN_SHUTTER_RESISTANCE,
+        resistance = float(
+            conf.get(CONF_SHUTTER_RESISTANCE, DEFAULT_SHUTTER_RESISTANCE)
         )
+        window_u = max(
+            float(conf.get(CONF_WINDOW_U_VALUE, DEFAULT_WINDOW_U_VALUE)),
+            MIN_WINDOW_U_VALUE,  # guard against a division by zero
+        )
+        # Closed shutters add a series resistance (m².K/W) to the bare window:
+        # U_closed = 1 / (1/Uw + Rs). The saving is the difference of U-values.
+        u_reduction = window_u - 1 / (1 / window_u + resistance)  # W/m²/K
 
         # Work in UTC for arithmetic so DST changes do not break hour counting.
         today = dt_util.now().date()
@@ -123,7 +130,7 @@ class ShuttersCoordinator(DataUpdateCoordinator[ShuttersData]):
             start = day_start + timedelta(hours=i)
             outdoor_temp = _temperature_at(outdoor, start)
             # Heat saved by closing the shutters over one hour (W * 1 h -> kWh).
-            losses_kwh = (area * max(0.0, indoor - outdoor_temp)) / resistance / 1000
+            losses_kwh = area * u_reduction * max(0.0, indoor - outdoor_temp) / 1000
             steps.append(
                 HourlyStep(
                     start=start,

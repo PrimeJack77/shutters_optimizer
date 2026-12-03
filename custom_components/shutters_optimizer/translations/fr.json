@@ -10,6 +10,7 @@
           "indoor_temperature": "Température intérieure moyenne (°C)",
           "shutter_area": "Surface de volet (m²)",
           "shutter_resistance": "Résistance thermique des volets (m²·K/W)",
+          "window_u_value": "Coefficient Uw des fenêtres (W/m²/K)",
           "day_start_hour": "Début de la plage de décision (heure)",
           "day_end_hour": "Fin de la plage de décision (heure)"
         },
@@ -18,7 +19,8 @@
           "weather_entity": "Entité météo fournissant la prévision de température extérieure.",
           "indoor_temperature": "Température intérieure moyenne utilisée pour calculer les pertes thermiques.",
           "shutter_area": "Surface totale des fenêtres équipées de volets.",
-          "shutter_resistance": "Résistance thermique des volets fermés.",
+          "shutter_resistance": "Résistance thermique additionnelle apportée par les volets fermés.",
+          "window_u_value": "Coefficient de transmission thermique des fenêtres nues équipées de volets.",
           "day_start_hour": "Les pertes et apports solaires ne sont comparés qu'à partir de cette heure (0-23).",
           "day_end_hour": "...jusqu'à cette heure, exclue (1-24)."
         }
@@ -41,6 +43,7 @@
           "indoor_temperature": "Température intérieure moyenne (°C)",
           "shutter_area": "Surface de volet (m²)",
           "shutter_resistance": "Résistance thermique des volets (m²·K/W)",
+          "window_u_value": "Coefficient Uw des fenêtres (W/m²/K)",
           "day_start_hour": "Début de la plage de décision (heure)",
           "day_end_hour": "Fin de la plage de décision (heure)"
         },
@@ -49,7 +52,8 @@
           "weather_entity": "Entité météo fournissant la prévision de température extérieure.",
           "indoor_temperature": "Température intérieure moyenne utilisée pour calculer les pertes thermiques.",
           "shutter_area": "Surface totale des fenêtres équipées de volets.",
-          "shutter_resistance": "Résistance thermique des volets fermés.",
+          "shutter_resistance": "Résistance thermique additionnelle apportée par les volets fermés.",
+          "window_u_value": "Coefficient de transmission thermique des fenêtres nues équipées de volets.",
           "day_start_hour": "Les pertes et apports solaires ne sont comparés qu'à partir de cette heure (0-23).",
           "day_end_hour": "...jusqu'à cette heure, exclue (1-24)."
         }
@@ -61,11 +65,17 @@
   },
   "entity": {
     "sensor": {
-      "thermal_losses": { "name": "Pertes thermiques (volets ouverts)" },
-      "solar_gains": { "name": "Apports solaires thermiques" }
+      "thermal_losses": {
+        "name": "Pertes thermiques (volets ouverts)"
+      },
+      "solar_gains": {
+        "name": "Apports solaires thermiques"
+      }
     },
     "binary_sensor": {
-      "shutters_open": { "name": "Volets à ouvrir" }
+      "shutters_open": {
+        "name": "Volets à ouvrir"
+      }
     }
   }
 }

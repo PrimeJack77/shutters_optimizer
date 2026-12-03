@@ -32,14 +32,16 @@ from .const import (
     CONF_SHUTTER_AREA,
     CONF_SHUTTER_RESISTANCE,
     CONF_WEATHER_ENTITY,
+    CONF_WINDOW_U_VALUE,
     DEFAULT_DAY_END_HOUR,
     DEFAULT_DAY_START_HOUR,
     DEFAULT_INDOOR_TEMPERATURE,
     DEFAULT_SHUTTER_AREA,
     DEFAULT_SHUTTER_RESISTANCE,
+    DEFAULT_WINDOW_U_VALUE,
     DOMAIN,
     FORECAST_SOLAR_DOMAIN,
-    MIN_SHUTTER_RESISTANCE,
+    MIN_WINDOW_U_VALUE,
     WEATHER_DOMAIN,
 )
 
@@ -86,10 +88,21 @@ def _build_schema(hass: HomeAssistant) -> vol.Schema:
                 CONF_SHUTTER_RESISTANCE, default=DEFAULT_SHUTTER_RESISTANCE
             ): NumberSelector(
                 NumberSelectorConfig(
-                    min=MIN_SHUTTER_RESISTANCE,
-                    max=5,
+                    min=0,
+                    max=2,
                     step=0.05,
                     unit_of_measurement="m²·K/W",
+                    mode=NumberSelectorMode.BOX,
+                )
+            ),
+            vol.Required(
+                CONF_WINDOW_U_VALUE, default=DEFAULT_WINDOW_U_VALUE
+            ): NumberSelector(
+                NumberSelectorConfig(
+                    min=MIN_WINDOW_U_VALUE,
+                    max=6,
+                    step=0.05,
+                    unit_of_measurement="W/m²/K",
                     mode=NumberSelectorMode.BOX,
                 )
             ),

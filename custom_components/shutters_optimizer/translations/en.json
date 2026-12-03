@@ -10,6 +10,7 @@
           "indoor_temperature": "Average indoor temperature (°C)",
           "shutter_area": "Shutter area (m²)",
           "shutter_resistance": "Shutter thermal resistance (m²·K/W)",
+          "window_u_value": "Window U-value (W/m²/K)",
           "day_start_hour": "Decision window start (hour)",
           "day_end_hour": "Decision window end (hour)"
         },
@@ -18,7 +19,8 @@
           "weather_entity": "Weather entity providing the outdoor temperature forecast.",
           "indoor_temperature": "Average indoor temperature used to compute heat losses.",
           "shutter_area": "Total area of the windows covered by the shutters.",
-          "shutter_resistance": "Thermal resistance of the closed shutters.",
+          "shutter_resistance": "Additional thermal resistance brought by closed shutters.",
+          "window_u_value": "Heat transfer coefficient of the bare windows covered by the shutters.",
           "day_start_hour": "Losses and solar gains are only compared from this hour (0-23).",
           "day_end_hour": "...until this hour, excluded (1-24)."
         }
@@ -41,6 +43,7 @@
           "indoor_temperature": "Average indoor temperature (°C)",
           "shutter_area": "Shutter area (m²)",
           "shutter_resistance": "Shutter thermal resistance (m²·K/W)",
+          "window_u_value": "Window U-value (W/m²/K)",
           "day_start_hour": "Decision window start (hour)",
           "day_end_hour": "Decision window end (hour)"
         },
@@ -49,7 +52,8 @@
           "weather_entity": "Weather entity providing the outdoor temperature forecast.",
           "indoor_temperature": "Average indoor temperature used to compute heat losses.",
           "shutter_area": "Total area of the windows covered by the shutters.",
-          "shutter_resistance": "Thermal resistance of the closed shutters.",
+          "shutter_resistance": "Additional thermal resistance brought by closed shutters.",
+          "window_u_value": "Heat transfer coefficient of the bare windows covered by the shutters.",
           "day_start_hour": "Losses and solar gains are only compared from this hour (0-23).",
           "day_end_hour": "...until this hour, excluded (1-24)."
         }
@@ -61,11 +65,17 @@
   },
   "entity": {
     "sensor": {
-      "thermal_losses": { "name": "Thermal losses (shutters open)" },
-      "solar_gains": { "name": "Solar thermal gains" }
+      "thermal_losses": {
+        "name": "Thermal losses (shutters open)"
+      },
+      "solar_gains": {
+        "name": "Solar thermal gains"
+      }
     },
     "binary_sensor": {
-      "shutters_open": { "name": "Shutters should be open" }
+      "shutters_open": {
+        "name": "Shutters should be open"
+      }
     }
   }
 }
